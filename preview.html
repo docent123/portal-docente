@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Docente Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-100 to-purple-100">
+
+<div id="login" class="flex items-center justify-center h-screen">
+  <div class="bg-white p-8 rounded-2xl shadow-2xl w-80">
+    <h2 class="text-xl font-bold mb-4 text-center text-blue-600">Ingreso Docente</h2>
+    <input id="user" type="text" placeholder="Usuario" class="w-full mb-3 p-2 border rounded">
+    <input id="pass" type="password" placeholder="Contraseña" class="w-full mb-3 p-2 border rounded">
+    <button onclick="login()" class="w-full bg-blue-500 text-white p-2 rounded">Ingresar</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-5 text-center text-3xl font-bold">
+    🌟 Portal Docente Interactivo
+  </header>
+
+  <div class="p-4 grid gap-6 md:grid-cols-3">
+    <div class="bg-white p-5 rounded-2xl shadow-xl">
+      <h2 class="text-xl font-bold text-green-600">📚 Capacitación</h2>
+      <button onclick="mostrar('cursos')" class="bg-green-500 text-white px-3 py-2 rounded mt-2">Explorar</button>
+    </div>
+
+    <div class="bg-white p-5 rounded-2xl shadow-xl">
+      <h2 class="text-xl font-bold text-yellow-600">📰 Información</h2>
+      <button onclick="mostrar('info')" class="bg-yellow-500 text-white px-3 py-2 rounded mt-2">Explorar</button>
+    </div>
+
+    <div class="bg-white p-5 rounded-2xl shadow-xl">
+      <h2 class="text-xl font-bold text-purple-600">💡 Mejora tus clases</h2>
+      <button onclick="mostrar('mejora')" class="bg-purple-500 text-white px-3 py-2 rounded mt-2">Explorar</button>
+    </div>
+  </div>
+
+  <div id="contenido" class="p-6"></div>
+
+  <div class="text-center mt-4">
+    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded">Cerrar sesión</button>
+  </div>
+</div>
+
+<script>
+function login() {
+  let user = document.getElementById('user').value;
+  let pass = document.getElementById('pass').value;
+  if(user === 'docente' && pass === '1234'){
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+  } else {
+    alert('Usuario incorrecto');
+  }
+}
+
+function logout(){
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+}
+
+function mostrar(tipo){
+  let contenido = document.getElementById('contenido');
+
+  if(tipo === 'cursos'){
+    contenido.innerHTML = `
+      <h3 class="text-xl font-bold">Capacitación</h3>
+      <p>Reuniones virtuales por Zoom, Meet y cursos en línea.</p>
+      <iframe class="w-full h-64" src="https://www.youtube.com/embed?listType=search&list=formacion+docente"></iframe>
+    `;
+  }
+
+  if(tipo === 'info'){
+    contenido.innerHTML = `
+      <h3 class="text-xl font-bold">Información</h3>
+      <a href="https://es.unesco.org/themes/educacion" target="_blank">UNESCO Educación</a><br>
+      <a href="https://www.edutopia.org" target="_blank">Edutopia</a>
+    `;
+  }
+
+  if(tipo === 'mejora'){
+    contenido.innerHTML = `
+      <h3 class="text-xl font-bold">Mejora</h3>
+      <a href="https://www.teachthought.com" target="_blank">Ideas innovadoras</a><br>
+      <a href="https://www.commonsense.org/education" target="_blank">Tecnología educativa</a>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
